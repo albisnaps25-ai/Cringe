@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>✨ CRINGE MAX ✨</title>
+<style>
+  /* --- Tipografia & theme --- */
+  @font-face {
+    font-family: "CringeSans";
+    src: local("Comic Sans MS"), local("Comic Sans");
+  }
+  :root{
+    --neon: #00fff0;
+    --hot: #ff00aa;
+    --acid: #ffee00;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: CringeSans, "Comic Sans MS", cursive, system-ui, sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+    /* sfond lëvizës me gradient */
+    background: linear-gradient(45deg, #25003a, #5500ff, #ff00aa, #ffea00, #00ffd0, #25003a);
+    background-size: 500% 500%;
+    animation: bgshift 12s linear infinite;
+    cursor: default;
+  }
+  @keyframes bgshift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* --- Header --- */
+  header{
+    position:relative;
+    text-align:center;
+    padding:28px 12px 18px;
+  }
+  .title{
+    font-size: clamp(36px, 8vw, 84px);
+    line-height:1;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-shadow: 0 0 8px #fff, 0 0 24px var(--hot), 0 0 48px var(--neon);
+    -webkit-text-stroke: 2px #000;
+    background: conic-gradient(from 0deg, #fff, var(--acid), var(--hot), var(--neon), #fff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color: transparent;
+    animation: hue 4s linear infinite;
+  }
+  @keyframes hue {to{filter:hue-rotate(360deg)}}
+
+  /* --- Marquee e pafalshme --- */
+  .marquee{
+    position:relative;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top: 4px dashed #fff;
+    border-bottom: 4px dashed #fff;
+    box-shadow: inset 0 0 20px #000, 0 0 20px var(--acid);
+    background: rgba(0,0,0,.25);
+  }
+  .marquee span{
+    display:inline-block;
+    padding:10px 0;
+    font-size: clamp(18px, 4vw, 28px);
+    text-shadow: 0 0 8px var(--acid), 0 0 14px #000;
+    animation: scroll 16s linear infinite;
+  }
+  @keyframes scroll{
+    from{transform:translateX(100%)}
+    to{transform:translateX(-100%)}
+  }
+
+  /* --- Kutitë --- */
+  .wrap{max-width:1000px;margin:24px auto;padding:0 14px}
+  .card{
+    margin:18px 0;
+    padding:16px;
+    border: 4px ridge #fff;
+    background: rgba(0,0,0,.35);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 0 16px #000, inset 0 0 24px rgba(255,255,255,.15);
+  }
+  .card h2{
+    margin:0 0 10px;
+    font-size:28px;
+    text-shadow: 0 0 6px var(--neon), 0 0 12px #000;
+  }
+  .glow{
+    animation: pulse 1.6s infinite alternate ease-in-out;
+  }
+  @keyframes pulse{
+    from{box-shadow: 0 0 8px var(--hot), inset 0 0 8px var(--hot)}
+    to{box-shadow: 0 0 22px var(--acid), inset 0 0 22px var(--acid)}
+  }
+
+  /* --- Butona që kërkojnë ndjesë --- */
+  .btn{
+    display:inline-block;
+    padding:10px 18px;
+    margin:6px 6px 0 0;
+    border:4px outset #fff;
+    background: linear-gradient(90deg, var(--acid), var(--hot), var(--neon));
+    background-size:200% 100%;
+    color:#000;
+    text-decoration:none;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    animation: btnShimmer 2.2s linear infinite;
+    cursor:pointer;
+  }
+  .btn:active{border-style: inset}
+  @keyframes btnShimmer{
+    0%{background-position:0% 50%}
+    100%{background-position:100% 50%}
+  }
+
+  /* --- “Blink” i simuluar --- */
+  .blink{
+    animation: blink 0.6s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  /* --- Galeri memes improvizuar --- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap:10px;
+  }
+  .tile{
+    position:relative;
+    padding:18px;
+    min-height:140px;
+    border:4px groove #fff;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.25), rgba(0,0,0,.3));
+    text-align:center;
+    font-size:18px;
+  }
+  .tile::after{
+    content:"✨";
+    position:absolute; right:6px; bottom:6px;
+    animation: spin 3s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(1turn)}}
+
+  /* --- “Vizitorë” fake --- */
+  .counter{
+    font-weight:900; font-size:22px;
+    text-shadow: 0 0 7px #fff, 0 0 12px var(--neon);
+  }
+
+  /* --- Footer --- */
+  footer{
+    text-align:center;
+    padding:18px 10px 36px;
+    font-size:14px;
+    opacity:.9;
+  }
+
+  /* --- Emoji trail --- */
+  .trail{
+    position: fixed;
+    pointer-events:none;
+    will-change: transform, opacity;
+    animation: up 900ms ease-out forwards;
+    filter: drop-shadow(0 0 6px #000);
+    font-size: 22px;
+  }
+  @keyframes up{
+    to{ transform: translateY(-30px) rotate(20deg); opacity:0; }
+  }
+
+  /* --- Zemra që bie nga qielli --- */
+  .heart{
+    position: fixed;
+    top: -10vh;
+    font-size: 18px;
+    animation: fall linear forwards;
+    opacity:.9;
+    filter: drop-shadow(0 0 6px #000);
+  }
+  @keyframes fall{
+    to{ transform: translateY(120vh) rotate(360deg); opacity:0.3; }
+  }
+
+  /* form “guestbook” */
+  input, textarea{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border:4px inset #fff;
+    background: rgba(255,255,255,.2);
+    color:#fff;
+    font-family: inherit;
+    font-size:16px;
+  }
+  ::placeholder{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">WELCOME N'KORNERIN TIM SUPER <span class="blink">CRINGE</span> 😎🔥</div>
+  <div class="marquee"><span>💔 YOLO • SWAG • #ForeverAlone • #TrueLove • 🔥 CRINGE 100% GARANCI • Kliko poshtë për vibes! 💘</span></div>
+</header>
+
+<div class="wrap">
+
+  <section class="card glow">
+    <h2>🔊 Himni i Cringe</h2>
+    <p>Nëse nuk dëgjon asgjë, browser-i mund të bllokojë autoplay (sepse edhe ai ka dinjitet). Kliko <button class="btn" id="play">PLAY</button> për ta bërë edhe më keq. <span class="counter" id="vis"></span></p>
+    <audio id="song" loop>
+      <!-- vendos një .mp3 tënden në të njëjtin folder dhe zëvendëso src më poshtë -->
+      <source src="cringe.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+
+  <section class="card">
+    <h2>📝 Statuset e ditës (2012 mode)</h2>
+    <div class="grid">
+      <div class="tile">"Kur më pa, wifi m'u bë 5 shufra 📶💘"</div>
+      <div class="tile">"Qesh në publik 😊… por brenda jam “Windows Error” 💔💻"</div>
+      <div class="tile">"Unë + Ti = Matematikë e ndaluar ➗😭"</div>
+      <div class="tile">"#YOLO se #SWAG nuk pret ⏳😎"</div>
+      <div class="tile">"Mos më inboxo me 'hej'… fut direkt në dramë 😤"</div>
+      <div class="tile">"Në zemrën time ti je ringtone pa “mute” 📱🎶"</div>
+    </div>
+    <div style="margin-top:10px">
+      <button class="btn" id="more">GJENERO MË SHUMË CRINGE</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📸 Galeri (me text overlay imagjinar)</h2>
+    <div class="grid" id="gallery"></div>
+  </section>
+
+  <section class="card">
+    <h2>📔 Guestbook i famshëm</h2>
+    <form id="guest">
+      <input type="text" name="name" placeholder="Emri yt i famshëm ✨" required />
+      <textarea name="msg" rows="3" placeholder="Lëre një mesazh super cringe…"></textarea>
+      <button class="btn" type="submit">POSTO 💬</button>
+    </form>
+    <div id="gbList" style="margin-top:10px"></div>
+  </section>
+
+</div>
+
+<footer>
+  © 2012–<span id="year"></span> Cringe Corp™ • Vizitorë: <span id="count" class="counter"></span> • <span class="blink">Kliko kudo për shkëlqime ✨</span>
+</footer>
+
+<script>
+  /* --- vizitor counter (lokal) --- */
+  const countEl = document.getElementById('count');
+  const visEl = document.getElementById('vis');
+  const key = 'cringe_visitors';
+  let n = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+  localStorage.setItem(key, String(n));
+  countEl.textContent = n.toLocaleString('sq-AL');
+  visEl.textContent = `• Vizitë #${n}`;
+
+  /* --- viti --- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* --- PLAY butoni --- */
+  document.getElementById('play').addEventListener('click', ()=>{
+    const a = document.getElementById('song');
+    a.volume = 0.7;
+    a.play().catch(()=>alert('Vendos një skedar "cringe.mp3" pranë HTML-it për *plot efekt*!'));
+  });
+
+  /* --- Shakullina emoji trail --- */
+  const EMOJIS = ["✨","💖","🔥","😎","💔","🌈","🎉","🥵","🤡","🦄"];
+  window.addEventListener('mousemove', e=>{
+    const s = document.createElement('span');
+    s.className = 'trail';
+    s.textContent = EMOJIS[(Math.random()*EMOJIS.length)|0];
+    s.style.left = (e.pageX + (Math.random()*14-7)) + 'px';
+    s.style.top  = (e.pageY + (Math.random()*14-7)) + 'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 900);
+  });
+
+  /* --- Zemra që bien pa arsye --- */
+  function rainHearts(){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = Math.random() < .5 ? '💘' : '💗';
+    h.style.left = (Math.random()*100) + 'vw';
+    h.style.animationDuration = (5 + Math.random()*6) + 's';
+    h.style.fontSize = (16 + Math.random()*28) + 'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 12000);
+  }
+  setInterval(rainHearts, 600);
+
+  /* --- Marrezi pop-up --- */
+  setTimeout(()=>{
+    alert('⚠️ ALERT CRINGE: Kjo faqe mund t’ju ulë karizmën me 27%. Vazhdoni?');
+  }, 1400);
+
+  /* --- Gjenerator statusesh --- */
+  const POOL = [
+    'Kur buzëqesh ti, karikohen powerbank-et e mia 🔋💘',
+    'Ti je update-i që s’instalohet dot pa WiFi të fortë 📶😩',
+    'Nuk jam xheloz, jam “antivirus” për zemrën tënde 🛡️💚',
+    'Qaj si shi, por ti nuk merr çadër ☔😭',
+    'Në playlistën time je “repeat 1” 🎶❤️',
+    'Më mungon si notat e mira pas provimit 😵‍💫📚',
+    'Të pashë në story, u bllokua routeri 😳📱',
+    'Ti je bateria 1% që ma mban zemrën ndezur 🔥🔋',
+    'Nëse je ëndërr, mos më zgjoni – jam në sezonin 3 😴📺',
+    'Shpirti im: “typing…” që prej 2012-ës ⌨️💔'
+  ];
+  const grid = document.querySelector('.grid');
+  const moreBtn = document.getElementById('more');
+  moreBtn.addEventListener('click', ()=>{
+    for(let i=0;i<3;i++){
+      const t = document.createElement('div');
+      t.className = 'tile';
+      t.textContent = '"' + POOL[(Math.random()*POOL.length)|0] + '"';
+      grid.appendChild(t);
+    }
+  });
+
+  /* --- “Galeria” që s’ka foto, veç tekst cringe si poster --- */
+  const gallery = document.getElementById('gallery');
+  ['#ForeverAlone','#SwagLife','#TrueLove','#DramaQueen','#NoChill','#MainCharacter']
+    .forEach(tag=>{
+      const d = document.createElement('div');
+      d.className = 'tile';
+      d.style.minHeight = '120px';
+      d.innerHTML = `<div style="font-size:36px;margin-bottom:6px">🖼️</div>
+                     <div style="font-weight:900">${tag}</div>
+                     <div style="font-size:12px;opacity:.9">“Po dukem si 2012? Perfekt.”</div>`;
+      gallery.appendChild(d);
+    });
+
+  /* --- Guestbook DIY (lokal) --- */
+  const gb = document.getElementById('guest');
+  const gbList = document.getElementById('gbList');
+  const GBKEY = 'cringe_guestbook';
+  function renderGB(){
+    const items = JSON.parse(localStorage.getItem(GBKEY) || '[]');
+    gbList.innerHTML = items.map(i=>
+      `<div class="card" style="margin:8px 0">
+         <b>${i.name}</b> <span class="blink">✨</span><br/>
+         ${i.msg || '(*pa tekst, por shumë ndjenja*)'}
+       </div>`).join('');
+  }
+  renderGB();
+  gb.addEventListener('submit', e=>{
+    e.preventDefault();
+    const fd = new FormData(gb);
+    const entry = {name: fd.get('name').toString().slice(0,40), msg: (fd.get('msg')||'').toString().slice(0,280)};
+    const items = JSON.parse(localStorage.getItem(GBKEY) || '[]');
+    items.unshift(entry);
+    localStorage.setItem(GBKEY, JSON.stringify(items.slice(0,20)));
+    gb.reset();
+    renderGB();
+  });
+</script>
+</body>
+</html>
